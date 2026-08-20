@@ -2,11 +2,13 @@
 
 ## Purpose
 
-Build a personal web-design studio homepage for local small-business owners in
+Build a personal web-design studio website for local small-business owners in
 Saratoga, Lake George, and Glens Falls that communicates thoughtful, clear,
-modern website design and leads visitors to email Nick about a project.
+modern website design and leads visitors into a short project inquiry.
 
-Primary action: start a project by email.
+Primary action: select `Start Build`, choose a preferred date and time, then
+prepare an email inquiry for Nick to confirm. This is intentionally a
+frontend-only request flow with no scheduling or form backend.
 
 Supporting actions: review selected work and understand the working process.
 
@@ -46,73 +48,99 @@ Use direct first-person language. Prefer short, concrete sentences over
 marketing abstractions. Explain what Nick does, how the process works, and what
 the visitor should send to begin.
 
-Calls to action use plain language: "Start a project", "View selected work",
-"Email Nick", and "Copy email".
+Every site-wide primary call to action uses exactly "Start Build". Supporting
+and task-specific actions use plain language such as "View selected work",
+"Prepare inquiry", "Email Nick", and "Copy email".
 
 ## Visual System
 
-The visual idea is "quiet confidence at the drafting table."
+The visual idea is "quiet confidence in a focused digital workshop." The site
+uses the compact, dark, conversion-first composition of the approved
+SiteRabbits reference while keeping Built by Blanch's own identity, real work,
+and direct first-person voice.
 
-- Canvas: graphite black, not pure black
-- Text: warm off-white
-- Accent: electric cobalt blue
-- Supporting surfaces: deep ink and muted steel
-- Atmosphere: fine grid lines, subtle grain, sparse blue drafting marks
-- Corners: mostly square with small, controlled radii
+- Canvas: near-black navy graphite
+- Text: crisp white with cool gray supporting copy
+- Accent: restrained violet used for labels, progress, and focus
+- Supporting surfaces: deep navy browser and card surfaces
+- Atmosphere: subtle violet light around the active build preview
+- Corners: small buttons, medium browser frames, and controlled card rounding
 - Borders: one-pixel low-contrast rules
-- Shadows: broad and dark, used only to separate overlapping project frames
+- Shadows: broad and dark, used only to separate the build and project frames
 
 Color tokens:
 
-- `--ink: #090b0f`
-- `--ink-soft: #10141b`
-- `--paper: #f2efe8`
-- `--muted: #a5a9b2`
-- `--blue: #2f6fff`
-- `--blue-light: #8fb0ff`
-- `--line: rgba(242, 239, 232, 0.14)`
+- `--ink: #030712`
+- `--ink-raised: #0a0f1d`
+- `--ink-soft: #0d1321`
+- `--paper: #ffffff`
+- `--muted: #9298a8`
+- `--accent: #8b5cf6`
+- `--accent-deep: #6d28d9`
+- `--line: rgba(255, 255, 255, 0.08)`
 
 Typography:
 
-- Display and body: Satoshi, with a neutral sans-serif fallback
-- Utility text: IBM Plex Mono
-- Headings use wide measures and tight tracking
-- Hero heading is limited to two or three lines on desktop
+- Display and body: the same native system UI sans stack used by the
+  SiteRabbits reference (`ui-sans-serif`, `system-ui`, platform fallbacks)
+- Labels use the same family in compact uppercase settings
+- Headings use heavy optical weights, wide measures, and tight tracking
+- The longer Built by Blanch hero name may use two lines on desktop and stays
+  on one line on mobile beside the brand mark
 - Body copy stays between 45 and 70 characters per line
 
 ## Layout
 
 - Mobile-first fluid layout
-- Maximum content width around 90rem
-- Compact floating navigation on desktop
-- Asymmetric hero: copy left, layered real project imagery right
-- Two live selected projects plus clearly disclosed, self-directed concept work;
-  every concept must remain visibly labeled as an industry demonstration and
-  never be presented as a client project
-- Three equal service columns
-- Four-step process rail
-- Concise split About section
-- High-contrast contact close
+- Maximum content width around 70rem
+- Compact sticky navigation with centered desktop links
+- Asymmetric hero: brand and conversion copy left, animated build window right
+- A restrained horizontal strip names real work and clearly marks concepts
+- Three equal process cards
+- A dense three-column project wall with authentic site captures; every concept
+  remains explicitly labeled and never appears as a client project
+- Eight-row accordion for common scope and process questions
+- High-contrast centered contact close and quiet two-column footer
+
+## Route Architecture
+
+- `/` — homepage with animated build preview, proof strip, process, selected
+  work, FAQ, and contact close
+- `/about/` — studio position, selected-project preview, founder story, and
+  three-part method
+- `/examples/` — 21-card selected-work gallery using wide website captures
+- `/start/` — long-form service story, before/after showcase, process, internal
+  preferred-time inquiry flow, and FAQ
+- `/terms/` — terms template
+- `/privacy/` — privacy template
+- `/refund-policy/` — refund-policy template
+- `/refunds/` — compatibility alias for `/refund-policy/`
+
+Every primary route shares the same sticky header, exact native system font
+stack, navigation labels, footer structure, dark/violet tokens, and responsive
+breakpoints.
 
 ## Components
 
-- Brand wordmark: `BUILT BY BLANCH`
-- Waffle menu that slowly resolves into a close mark
-- Blue primary button and outlined secondary button
-- Layered project frames with restrained pointer response
-- Two-project interactive work rail
-- Numbered process list
-- Direct email and copy-email controls
+- Brand wordmark: `Built by Blanch` with the approved B monogram
+- Three-line mobile menu that resolves into a close mark
+- White primary button and deep outlined secondary button
+- Animated browser-like build preview with a real portfolio capture
+- Infinite project-name marquee
+- Numbered three-card process grid
+- Three-column project wall using real site screenshots
+- Native disclosure accordions and direct email actions
 
 ## Motion
 
 Motion should guide attention and reinforce the drafting-table idea.
 
 - Coordinated hero entrance
-- Pointer-following hero grid on capable devices
-- Project images scale gently as they enter the viewport
-- One short paragraph uses a scrubbed word reveal
-- Hover states move by only a few pixels
+- Build progress cycles through realistic project stages
+- Project images scale and fade gently as they enter the viewport
+- Homepage project cards and buttons may move by only a few pixels on hover;
+  the Work gallery remains visually stable because that matches the reference
+- The project-name strip moves continuously at a restrained speed
 - Respect `prefers-reduced-motion`
 - Keep the page complete and readable when GSAP is unavailable
 

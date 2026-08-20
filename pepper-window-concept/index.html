@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; base-uri 'none'; connect-src 'none'; font-src 'self'; form-action 'none'; frame-src 'none'; img-src 'self'; media-src 'none'; object-src 'none'; script-src 'self'; style-src 'self'; worker-src 'none'"
+      content="default-src 'self'; base-uri 'none'; connect-src https://www.google-analytics.com https://region1.google-analytics.com; font-src 'self'; form-action 'none'; frame-src 'none'; img-src 'self'; media-src 'none'; object-src 'none'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; worker-src 'none'"
     />
     <meta name="referrer" content="no-referrer" />
     <meta
@@ -54,6 +54,7 @@
     <link rel="preload" href="./assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="./assets/images/pepper-window-table-spread.webp" as="image" type="image/webp" />
     <link rel="stylesheet" href="./styles.css?v=20260729-pepper-window-2" />
+    <script src="../analytics.js?v=20260802-launch-1" defer></script>
     <script src="./script.js?v=20260729-pepper-window-2" defer></script>
 
     <script type="application/ld+json">
