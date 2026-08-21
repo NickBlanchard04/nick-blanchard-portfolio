@@ -32,13 +32,14 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20260803-brand-1" sizes="180x180">
   <link rel="manifest" href="../site.webmanifest">
   <link rel="stylesheet" href="../rabbit.css?v=20260803-brand-1">
-  <link rel="stylesheet" href="examples.css?v=20260803-thumbnails-1">
-  <link rel="stylesheet" href="../mobile-preview.css?v=20260821-mobile-1">
+  <link rel="stylesheet" href="examples.css?v=20260821-sites-3">
+  <link rel="stylesheet" href="../mobile-preview.css?v=20260821-mobile-2">
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
   <script src="../analytics.js?v=20260728-analytics-1" defer></script>
   <script src="../home.js?v=20260803-accessibility-1" defer></script>
+  <script src="examples.js?v=20260821-scroll-previews-1" defer></script>
 
   <script type="application/ld+json">
     {
@@ -117,7 +118,7 @@
       <div class="work-hero-inner">
         <p class="work-eyebrow">Selected work</p>
         <h1 id="work-title">Real builds. <span>Clear ideas. Thoughtful sites.</span></h1>
-        <p class="work-intro">Published work and labeled concepts, each showing a real screen from the project.</p>
+        <p class="work-intro">One clear homepage view for each published website and labeled concept.</p>
         <a class="work-button" href="../start/">Start Build <span aria-hidden="true">&rarr;</span></a>
       </div>
     </section>
@@ -127,117 +128,34 @@
       <div class="work-grid">
         <a class="work-card" href="https://upstatebasketballleague.com/" target="_blank" rel="noreferrer" data-project-card>
           <span class="browser-bar" aria-hidden="true"><span class="browser-lights"><i></i><i></i><i></i></span><span class="browser-address">upstatebasketballleague.com</span></span>
-          <span class="card-visual"><img src="../assets/upstate-basketball-league-desktop.png" width="1265" height="720" alt="Upstate Basketball League website homepage" loading="eager"></span>
+          <span class="card-visual"><video width="960" height="540" muted loop playsinline preload="none" poster="../assets/upstate-basketball-league-desktop.png" aria-hidden="true" tabindex="-1" data-scroll-preview><source data-src="../assets/work-previews/upstate-basketball-league.mp4?v=20260821-speed-2" type="video/mp4"></video></span>
           <div class="card-copy project-meta"><small>Live project &middot; Organization</small><h3>Upstate Basketball League</h3><span>A league website that keeps season information and key actions easy to find.</span><b>Open live site <span aria-hidden="true">&rarr;</span></b></div>
         </a>
 
         <a class="work-card" href="https://mrbacksplash.info/" target="_blank" rel="noreferrer" data-project-card>
           <span class="browser-bar" aria-hidden="true"><span class="browser-lights"><i></i><i></i><i></i></span><span class="browser-address">mrbacksplash.info</span></span>
-          <span class="card-visual"><img src="../assets/mr-backsplash-desktop.png" width="1265" height="712" alt="Mr. Backsplash website homepage" loading="eager"></span>
+          <span class="card-visual"><video width="960" height="540" muted loop playsinline preload="none" poster="../assets/work-previews/mr-backsplash-poster.jpg" aria-hidden="true" tabindex="-1" data-scroll-preview><source data-src="../assets/work-previews/mr-backsplash.mp4?v=20260821-speed-2" type="video/mp4"></video></span>
           <div class="card-copy project-meta"><small>Live project &middot; Local service</small><h3>Mr. Backsplash</h3><span>An owner-operated tile contractor site built around trust, local service, and clear estimate paths.</span><b>Open live site <span aria-hidden="true">&rarr;</span></b></div>
         </a>
 
         <a class="work-card" href="../pepper-window-concept/" data-project-card>
           <span class="browser-bar" aria-hidden="true"><span class="browser-lights"><i></i><i></i><i></i></span><span class="browser-address">builtbyblanch.com/pepper-window</span></span>
-          <span class="card-visual"><img src="../assets/pepper-window-concept-desktop.png" width="1425" height="891" alt="Pepper Window restaurant website concept homepage" loading="eager"></span>
+          <span class="card-visual"><video width="960" height="540" muted loop playsinline preload="none" poster="../assets/pepper-window-concept-desktop.png" aria-hidden="true" tabindex="-1" data-scroll-preview><source data-src="../assets/work-previews/pepper-window.mp4?v=20260821-speed-2" type="video/mp4"></video></span>
           <div class="card-copy project-meta"><small>Restaurant concept &middot; Non-client</small><h3>Pepper Window</h3><span>A self-directed restaurant concept built around warmth, motion, and a direct menu path.</span><b>View concept <span aria-hidden="true">&rarr;</span></b></div>
         </a>
 
         <a class="work-card" href="../daymark-dental-concept/" data-project-card>
           <span class="browser-bar" aria-hidden="true"><span class="browser-lights"><i></i><i></i><i></i></span><span class="browser-address">builtbyblanch.com/daymark-dental</span></span>
-          <span class="card-visual"><img src="../assets/daymark-dental-concept-desktop.png" width="1521" height="1014" alt="Daymark Dental House website concept homepage" loading="lazy"></span>
+          <span class="card-visual"><video width="960" height="540" muted loop playsinline preload="none" poster="../assets/daymark-dental-concept-desktop.png" aria-hidden="true" tabindex="-1" data-scroll-preview><source data-src="../assets/work-previews/daymark-dental.mp4?v=20260821-speed-2" type="video/mp4"></video></span>
           <div class="card-copy project-meta"><small>Dental concept &middot; Non-client</small><h3>Daymark Dental House</h3><span>A calm, editorial practice concept with a clear route into care and booking.</span><b>View concept <span aria-hidden="true">&rarr;</span></b></div>
         </a>
 
         <a class="work-card" href="../lowglass-concept/" data-project-card>
           <span class="browser-bar" aria-hidden="true"><span class="browser-lights"><i></i><i></i><i></i></span><span class="browser-address">builtbyblanch.com/lowglass</span></span>
-          <span class="card-visual"><img src="../assets/lowglass-concept-desktop.png" width="1425" height="891" alt="LOWGLASS restaurant website concept homepage" loading="lazy"></span>
+          <span class="card-visual"><video width="960" height="540" muted loop playsinline preload="none" poster="../assets/lowglass-concept-desktop.png" aria-hidden="true" tabindex="-1" data-scroll-preview><source data-src="../assets/work-previews/lowglass.mp4?v=20260821-speed-2" type="video/mp4"></video></span>
           <div class="card-copy project-meta"><small>Restaurant concept &middot; Non-client</small><h3>LOWGLASS</h3><span>A coastal dining concept shaped around atmosphere, provenance, and reservations.</span><b>View concept <span aria-hidden="true">&rarr;</span></b></div>
         </a>
 
-        <a class="work-card" href="https://upstatebasketballleague.com/" target="_blank" rel="noreferrer" data-project-card>
-          <span class="browser-bar" aria-hidden="true"><span class="browser-lights"><i></i><i></i><i></i></span><span class="browser-address">ubl &middot; mobile</span></span>
-          <span class="card-visual"><img src="../assets/upstate-basketball-league-dashboard.png" width="1218" height="500" alt="Upstate Basketball League dashboard screen" loading="lazy"></span>
-          <div class="card-copy project-meta"><small>Live project &middot; Dashboard</small><h3>League Dashboard</h3><span>A supporting screen from the broader league website system.</span><b>Open live site <span aria-hidden="true">&rarr;</span></b></div>
-        </a>
-
-        <a class="work-card" href="../pepper-window-concept/" data-project-card>
-          <span class="browser-bar" aria-hidden="true"><span class="browser-lights"><i></i><i></i><i></i></span><span class="browser-address">pepper-window &middot; mobile</span></span>
-          <span class="card-visual"><img src="../assets/pepper-window-concept-menu.png" width="1425" height="891" alt="Pepper Window concept menu screen" loading="lazy"></span>
-          <div class="card-copy project-meta"><small>Restaurant concept &middot; Non-client</small><h3>Pepper Menu System</h3><span>A second wide screen from the self-directed restaurant concept.</span><b>View concept <span aria-hidden="true">&rarr;</span></b></div>
-        </a>
-
-        <a class="work-card" href="../daymark-dental-concept/" data-project-card>
-          <span class="browser-bar" aria-hidden="true"><span class="browser-lights"><i></i><i></i><i></i></span><span class="browser-address">daymark-dental &middot; mobile</span></span>
-          <span class="card-visual"><img src="../assets/daymark-dental-concept-booking.png" width="1536" height="1024" alt="Daymark Dental House concept booking screen" loading="lazy"></span>
-          <div class="card-copy project-meta"><small>Dental concept &middot; Non-client</small><h3>Daymark Booking</h3><span>A second wide screen from the self-directed dental concept.</span><b>View concept <span aria-hidden="true">&rarr;</span></b></div>
-        </a>
-
-        <a class="work-card" href="../lowglass-concept/" data-project-card>
-          <span class="browser-bar" aria-hidden="true"><span class="browser-lights"><i></i><i></i><i></i></span><span class="browser-address">lowglass &middot; mobile</span></span>
-          <span class="card-visual"><img src="../assets/lowglass-concept-desktop.png" width="1425" height="891" alt="LOWGLASS restaurant website concept homepage" loading="lazy"></span>
-          <div class="card-copy project-meta"><small>Restaurant concept &middot; Non-client</small><h3>LOWGLASS Layout Study</h3><span>A wide layout study from the self-directed coastal restaurant concept.</span><b>View concept <span aria-hidden="true">&rarr;</span></b></div>
-        </a>
-
-        <a class="work-card" href="https://upstatebasketballleague.com/" target="_blank" rel="noreferrer" data-project-card>
-          <span class="browser-bar" aria-hidden="true"><span class="browser-lights"><i></i><i></i><i></i></span><span class="browser-address">ubl &middot; dashboard</span></span>
-          <span class="card-visual"><img src="../assets/upstate-basketball-league-dashboard.png" width="1218" height="500" alt="Upstate Basketball League dashboard screen" loading="lazy"></span>
-          <div class="card-copy project-meta"><small>Live project &middot; Dashboard</small><h3>League Dashboard</h3><span>An administrative screen supporting the broader live league website.</span><b>Open live site <span aria-hidden="true">&rarr;</span></b></div>
-        </a>
-
-        <a class="work-card" href="../pepper-window-concept/" data-project-card>
-          <span class="browser-bar" aria-hidden="true"><span class="browser-lights"><i></i><i></i><i></i></span><span class="browser-address">pepper-window &middot; menu</span></span>
-          <span class="card-visual"><img src="../assets/pepper-window-concept-menu.png" width="1425" height="891" alt="Pepper Window concept menu screen" loading="lazy"></span>
-          <div class="card-copy project-meta"><small>Restaurant concept &middot; Non-client</small><h3>Pepper Window Menu</h3><span>A menu screen within the self-directed restaurant design study.</span><b>View concept <span aria-hidden="true">&rarr;</span></b></div>
-        </a>
-
-        <a class="work-card" href="../daymark-dental-concept/" data-project-card>
-          <span class="browser-bar" aria-hidden="true"><span class="browser-lights"><i></i><i></i><i></i></span><span class="browser-address">daymark-dental &middot; booking</span></span>
-          <span class="card-visual"><img src="../assets/daymark-dental-concept-booking.png" width="1536" height="1024" alt="Daymark Dental House concept booking screen" loading="lazy"></span>
-          <div class="card-copy project-meta"><small>Dental concept &middot; Non-client</small><h3>Daymark Booking Flow</h3><span>A booking screen that completes the self-directed dental concept.</span><b>View concept <span aria-hidden="true">&rarr;</span></b></div>
-        </a>
-
-        <a class="work-card" href="../pepper-window-concept/" data-project-card>
-          <span class="browser-bar" aria-hidden="true"><span class="browser-lights"><i></i><i></i><i></i></span><span class="browser-address">pepper-window &middot; atmosphere</span></span>
-          <span class="card-visual"><img src="../assets/pepper-window-concept-desktop.png" width="1425" height="891" alt="Pepper Window restaurant website concept homepage" loading="lazy"></span>
-          <div class="card-copy project-meta"><small>Concept study &middot; Non-client</small><h3>Pepper Layout Study</h3><span>A wide-screen restaurant exploration built around the Pepper visual system.</span><b>View concept <span aria-hidden="true">&rarr;</span></b></div>
-        </a>
-
-        <a class="work-card" href="../daymark-dental-concept/" data-project-card>
-          <span class="browser-bar" aria-hidden="true"><span class="browser-lights"><i></i><i></i><i></i></span><span class="browser-address">daymark-dental &middot; consultation</span></span>
-          <span class="card-visual"><img src="../assets/daymark-dental-concept-desktop.png" width="1521" height="1014" alt="Daymark Dental House website concept homepage" loading="lazy"></span>
-          <div class="card-copy project-meta"><small>Concept study &middot; Non-client</small><h3>Daymark Layout Study</h3><span>A wide-screen dental exploration using Daymark's calm editorial language.</span><b>View concept <span aria-hidden="true">&rarr;</span></b></div>
-        </a>
-
-        <a class="work-card" href="../lowglass-concept/" data-project-card>
-          <span class="browser-bar" aria-hidden="true"><span class="browser-lights"><i></i><i></i><i></i></span><span class="browser-address">lowglass &middot; dining-room</span></span>
-          <span class="card-visual"><img src="../assets/lowglass-concept-desktop.png" width="1425" height="891" alt="LOWGLASS restaurant website concept homepage" loading="lazy"></span>
-          <div class="card-copy project-meta"><small>Concept study &middot; Non-client</small><h3>LOWGLASS Layout Study</h3><span>A wide-screen coastal dining exploration with atmospheric pacing.</span><b>View concept <span aria-hidden="true">&rarr;</span></b></div>
-        </a>
-
-        <a class="work-card" href="../pepper-window-concept/" data-project-card>
-          <span class="browser-bar" aria-hidden="true"><span class="browser-lights"><i></i><i></i><i></i></span><span class="browser-address">pepper-window &middot; kitchen</span></span>
-          <span class="card-visual"><img src="../assets/pepper-window-concept-menu.png" width="1425" height="891" alt="Pepper Window concept menu screen" loading="lazy"></span>
-          <div class="card-copy project-meta"><small>Concept study &middot; Non-client</small><h3>Pepper Menu Detail</h3><span>A reusable screen slot ready for another restaurant portfolio page.</span><b>View concept <span aria-hidden="true">&rarr;</span></b></div>
-        </a>
-
-        <a class="work-card" href="../daymark-dental-concept/" data-project-card>
-          <span class="browser-bar" aria-hidden="true"><span class="browser-lights"><i></i><i></i><i></i></span><span class="browser-address">daymark-dental &middot; services</span></span>
-          <span class="card-visual"><img src="../assets/daymark-dental-concept-booking.png" width="1536" height="1024" alt="Daymark Dental House concept booking screen" loading="lazy"></span>
-          <div class="card-copy project-meta"><small>Concept study &middot; Non-client</small><h3>Daymark Booking Detail</h3><span>A reusable screen slot ready for another service portfolio page.</span><b>View concept <span aria-hidden="true">&rarr;</span></b></div>
-        </a>
-
-        <a class="work-card" href="../lowglass-concept/" data-project-card>
-          <span class="browser-bar" aria-hidden="true"><span class="browser-lights"><i></i><i></i><i></i></span><span class="browser-address">lowglass &middot; menu-story</span></span>
-          <span class="card-visual"><img src="../assets/lowglass-concept-desktop.png" width="1425" height="891" alt="LOWGLASS restaurant website concept homepage" loading="lazy"></span>
-          <div class="card-copy project-meta"><small>Concept study &middot; Non-client</small><h3>LOWGLASS Content Study</h3><span>A reusable screen slot ready for another hospitality portfolio page.</span><b>View concept <span aria-hidden="true">&rarr;</span></b></div>
-        </a>
-
-        <a class="work-card" href="../pepper-window-concept/" data-project-card>
-          <span class="browser-bar" aria-hidden="true"><span class="browser-lights"><i></i><i></i><i></i></span><span class="browser-address">pepper-window &middot; table</span></span>
-          <span class="card-visual"><img src="../assets/pepper-window-concept-desktop.png" width="1425" height="891" alt="Pepper Window restaurant website concept homepage" loading="lazy"></span>
-          <div class="card-copy project-meta"><small>Concept study &middot; Non-client</small><h3>Pepper Content Study</h3><span>A reusable screen slot ready for the next concept you add.</span><b>View concept <span aria-hidden="true">&rarr;</span></b></div>
-        </a>
       </div>
     </section>
 
