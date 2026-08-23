@@ -36,6 +36,10 @@ const updateComparison = () => {
   const position = Number(comparisonRange.value);
   comparison.style.setProperty("--comparison-position", `${position}%`);
   comparisonTop.style.clipPath = `inset(0 ${100 - position}% 0 0)`;
+  comparisonRange.setAttribute(
+    "aria-valuetext",
+    `${position}% public homepage, ${100 - position}% commissioner dashboard`
+  );
 };
 
 comparisonRange?.addEventListener("input", updateComparison);
@@ -51,9 +55,21 @@ const updateComparisonFromPointer = (event) => {
   updateComparison();
 };
 
-comparisonRange?.addEventListener("pointerdown", updateComparisonFromPointer);
+comparisonRange?.addEventListener("pointerdown", (event) => {
+  comparisonRange.setPointerCapture?.(event.pointerId);
+  updateComparisonFromPointer(event);
+});
 comparisonRange?.addEventListener("pointermove", (event) => {
-  if (event.buttons === 1) updateComparisonFromPointer(event);
+  if (comparisonRange.hasPointerCapture?.(event.pointerId) || event.buttons === 1) {
+    updateComparisonFromPointer(event);
+  }
+});
+["pointerup", "pointercancel"].forEach((eventName) => {
+  comparisonRange?.addEventListener(eventName, (event) => {
+    if (comparisonRange.hasPointerCapture?.(event.pointerId)) {
+      comparisonRange.releasePointerCapture(event.pointerId);
+    }
+  });
 });
 updateComparison();
 

@@ -31,11 +31,11 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20260803-brand-1" sizes="180x180">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="stylesheet" href="../rabbit.css?v=20260803-brand-1">
-  <link rel="stylesheet" href="start.css?v=20260803-accessibility-1">
+  <link rel="stylesheet" href="start.css?v=20260823-ubl-slider-1">
   <link rel="stylesheet" href="../mobile-preview.css?v=20260821-mobile-2">
   <script src="../analytics.js?v=20260728-analytics-1" defer></script>
   <script src="../home.js?v=20260803-accessibility-1" defer></script>
-  <script src="start.js?v=20260803-accessibility-1" defer></script>
+  <script src="start.js?v=20260823-ubl-slider-1" defer></script>
 
   <script type="application/ld+json">
     {
@@ -184,16 +184,20 @@
         <h3>Compare the public experience and the working dashboard.</h3>
       </div>
 
-      <div class="start-comparison" data-comparison>
-        <div class="comparison-base">
-          <img src="../assets/upstate-basketball-league-dashboard.png" width="1218" height="500" loading="lazy" decoding="async" alt="Upstate Basketball League dashboard">
-          <span>Operations view</span>
+      <div class="start-comparison-shell">
+        <div class="comparison-labels">
+          <span class="comparison-label comparison-label-public">Public homepage</span>
+          <span class="comparison-label comparison-label-dashboard">Commissioner dashboard</span>
         </div>
-        <div class="comparison-top" data-comparison-top>
-          <img src="../assets/upstate-basketball-league-desktop.png" width="1265" height="720" loading="lazy" decoding="async" alt="Upstate Basketball League public website">
-          <span>Public website</span>
+        <div class="start-comparison" data-comparison>
+          <div class="comparison-base">
+            <img src="../assets/upstate-basketball-league-commissioner-dashboard.jpg" width="1266" height="720" loading="lazy" decoding="async" alt="UBL Commissioner Dashboard with schedule, status, and score columns">
+          </div>
+          <div class="comparison-top" data-comparison-top>
+            <img src="../assets/upstate-basketball-league-desktop.png" width="1265" height="720" loading="lazy" decoding="async" alt="Upstate Basketball League public website">
+          </div>
+          <input type="range" min="0" max="100" value="50" aria-label="Compare the UBL public homepage and commissioner dashboard" data-comparison-range>
         </div>
-        <input type="range" min="15" max="85" value="50" aria-label="Compare the public website and dashboard" data-comparison-range>
       </div>
 
       <button class="start-button start-button-light showcase-call" type="button" data-scroll-booking>Start Build</button>
