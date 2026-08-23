@@ -122,6 +122,10 @@
   grid-column: span 2;
 }
 
+.work-card--centered {
+  grid-column: 3 / span 2;
+}
+
 .work-card {
   display: flex;
   height: 435.4px;
