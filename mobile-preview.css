@@ -133,7 +133,7 @@
     display: none;
   }
 
-  .work-motion-toggle {
+  .work .work-motion-toggle {
     display: none !important;
   }
 
@@ -307,4 +307,17 @@
   .booking-shell {
     min-height: auto;
   }
+}
+
+@media (max-width: 47.99rem) {
+  .brands { gap: .75rem; }
+  .brands h2 { font-size: .8rem; }
+  .phase-badge { font-size: .68rem; padding: .28rem .6rem; }
+  .build-overlay { padding: .75rem; }
+  .build-status { margin-bottom: .65rem; }
+  .progress-value { margin-top: .45rem; }
+}
+@media (max-width: 47.99rem) and (prefers-reduced-motion: reduce) {
+  #work .work-wall { display: grid; grid-template-columns: 1fr; }
+  #work .work-column { min-width: 0; }
 }

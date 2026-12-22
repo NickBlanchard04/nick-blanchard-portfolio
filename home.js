@@ -60,155 +60,46 @@ const buildSteps = [
   { value: 100, text: "Ready to launch." }
 ];
 
-const buildDemoViewportWidth = 1265;
-const buildDemoTiming = {
-  topHold: 750,
-  scrollDown: 14000,
-  bottomHold: 1100,
-  returnToTop: 3200,
-  resetHold: 750
-};
-const buildDemoCycleDuration = Object.values(buildDemoTiming).reduce((total, duration) => total + duration, 0);
-
-let buildFinished = false;
-let buildDemoStartAllowed = false;
-let buildDemoFrameReady = false;
-let buildDemoLoadStarted = false;
-let buildDemoVisible = true;
-let buildDemoPausedByUser = false;
-let buildDemoAnimationFrame = 0;
-let buildDemoCycleStartedAt = 0;
-let buildDemoMaxScroll = 0;
-let buildDemoLastProgress = -1;
-
-const setBuildDemoScroll = (scrollTop) => {
-  if (!buildDemoFrame?.contentWindow) return;
-
-  try {
-    buildDemoFrame.contentWindow.scrollTo(0, scrollTop);
-  } catch {
-    // The static screenshot stays visible if the same-origin preview is unavailable.
-  }
-};
-
-const measureBuildDemo = () => {
-  if (!buildDemoFrame?.contentWindow) return 0;
-
-  try {
-    const frameWindow = buildDemoFrame.contentWindow;
-    const frameDocument = frameWindow.document;
-    const pageHeight = Math.max(
-      frameDocument.documentElement.scrollHeight,
-      frameDocument.body.scrollHeight
-    );
-    buildDemoMaxScroll = Math.max(pageHeight - frameWindow.innerHeight, 0);
-    return buildDemoMaxScroll;
-  } catch {
-    return 0;
-  }
-};
-
-const stopBuildDemo = () => {
-  window.cancelAnimationFrame(buildDemoAnimationFrame);
-  buildDemoAnimationFrame = 0;
-  buildDemoCycleStartedAt = 0;
-};
-
-const renderBuildDemo = (timestamp) => {
-  if (!buildDemoFrameReady || !buildDemoVisible || buildDemoPausedByUser || document.hidden) {
-    stopBuildDemo();
-    return;
-  }
-
-  if (!buildDemoCycleStartedAt) buildDemoCycleStartedAt = timestamp;
-
-  const maxScroll = buildDemoMaxScroll || measureBuildDemo();
-  const cycleTime = (timestamp - buildDemoCycleStartedAt) % buildDemoCycleDuration;
-  const downStart = buildDemoTiming.topHold;
-  const bottomStart = downStart + buildDemoTiming.scrollDown;
-  const returnStart = bottomStart + buildDemoTiming.bottomHold;
-  const resetStart = returnStart + buildDemoTiming.returnToTop;
-  let scrollTop = 0;
-
-  if (cycleTime < downStart) {
-    scrollTop = 0;
-  } else if (cycleTime < bottomStart) {
-    const progress = (cycleTime - downStart) / buildDemoTiming.scrollDown;
-    const easedProgress = -(Math.cos(Math.PI * progress) - 1) / 2;
-    scrollTop = maxScroll * easedProgress;
-  } else if (cycleTime < returnStart) {
-    scrollTop = maxScroll;
-  } else if (cycleTime < resetStart) {
-    const progress = (cycleTime - returnStart) / buildDemoTiming.returnToTop;
-    const easedProgress = 1 - Math.pow(1 - progress, 3);
-    scrollTop = maxScroll * (1 - easedProgress);
-  }
-
-  setBuildDemoScroll(scrollTop);
-  const currentProgress = maxScroll ? Math.round((scrollTop / maxScroll) * 100) : 0;
-  if (currentProgress !== buildDemoLastProgress) {
-    buildWindow.dataset.demoProgress = String(currentProgress);
-    buildDemoLastProgress = currentProgress;
-  }
-  buildDemoAnimationFrame = window.requestAnimationFrame(renderBuildDemo);
-};
-
-const startBuildDemo = () => {
-  if (
-    reducedMotion ||
-    !buildWindow ||
-    !buildFinished ||
-    !buildDemoStartAllowed ||
-    !buildDemoFrameReady ||
-    !buildDemoVisible ||
-    buildDemoPausedByUser ||
-    document.hidden ||
-    buildDemoAnimationFrame
-  ) return;
-
-  setBuildDemoScroll(0);
-  buildDemoCycleStartedAt = 0;
-  buildWindow.classList.add("is-demoing");
-  buildWindow.setAttribute("aria-label", "Scrolling preview of the Mr. Backsplash website");
-  buildDemoAnimationFrame = window.requestAnimationFrame(renderBuildDemo);
-};
-
-const loadBuildDemo = () => {
-  if (
-    buildDemoLoadStarted ||
-    !buildDemoFrame ||
-    !buildFinished ||
-    !buildDemoVisible ||
-    document.hidden ||
-    reducedMotion ||
-    navigator.connection?.saveData
-  ) return;
-
-  buildDemoLoadStarted = true;
-  buildDemoFrame.addEventListener("load", () => {
-    buildDemoFrameReady = true;
-    buildWindow?.classList.add("is-demo-ready");
-    setBuildDemoScroll(0);
-    measureBuildDemo();
-
-    try {
-      const frameWindow = buildDemoFrame.contentWindow;
-      const frameDocument = frameWindow.document;
-      frameDocument.fonts?.ready.then(measureBuildDemo);
-      if (frameWindow.ResizeObserver) {
-        new frameWindow.ResizeObserver(measureBuildDemo).observe(frameDocument.documentElement);
-      }
-    } catch {
-      // The initial measurement is enough when embedded resize observation is unavailable.
+// Accumulate only visible, unpaused time. Each section sleeps independently.
+function runShowcase(section, button, label, render, media) {
+  let visible = false;
+  let paused = false;
+  let elapsed = 0;
+  let previous;
+  let frame;
+  const tick = now => {
+    if (previous !== undefined) elapsed += now - previous;
+    previous = now;
+    render(elapsed);
+    frame = requestAnimationFrame(tick);
+  };
+  const sync = () => {
+    cancelAnimationFrame(frame);
+    previous = undefined;
+    const interacting = !section.contains(button) && section.matches(":focus-within, :hover");
+    if (visible && !paused && !document.hidden && (!media || media.matches) && !interacting) {
+      frame = requestAnimationFrame(tick);
     }
+  };
+  const observe = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    sync();
+  });
+  observe.observe(section);
+  document.addEventListener("visibilitychange", sync);
+  media?.addEventListener("change", sync);
+  button.hidden = false;
+  button.addEventListener("click", () => {
+    paused = !paused;
+    button.setAttribute("aria-pressed", String(paused));
+    button.textContent = (paused ? "Resume" : "Pause") + label;
+    if (!label) button.setAttribute("aria-label", button.textContent + " featured website preview");
+    sync();
+  });
+  return sync;
+}
 
-    if (buildDemoToggle) {
-      buildDemoToggle.hidden = false;
-      buildDemoToggle.disabled = false;
-    }
-    startBuildDemo();
-  }, { once: true });
-
+function loadPreview() {
   fetch(buildDemoFrame.dataset.src, { credentials: "same-origin" })
     .then((response) => {
       if (!response.ok) throw new Error("Preview unavailable");
@@ -232,134 +123,133 @@ const loadBuildDemo = () => {
       buildDemoFrame.srcdoc = `<!DOCTYPE html>${previewDocument.documentElement.outerHTML}`;
     })
     .catch(() => {
-      buildWindow?.setAttribute("data-demo-fallback", "true");
-      buildDemoToggle?.setAttribute("hidden", "");
+      // The static capture remains underneath the Before view.
+      buildWindow.dataset.demoFallback = "true";
     });
-};
-
-buildDemoToggle?.addEventListener("click", () => {
-  buildDemoPausedByUser = !buildDemoPausedByUser;
-  buildDemoToggle.setAttribute("aria-pressed", String(buildDemoPausedByUser));
-  buildDemoToggle.setAttribute(
-    "aria-label",
-    buildDemoPausedByUser ? "Resume featured website preview" : "Pause featured website preview"
-  );
-  buildDemoToggle.textContent = buildDemoPausedByUser ? "Resume" : "Pause";
-
-  if (buildDemoPausedByUser) stopBuildDemo();
-  else startBuildDemo();
-});
-
-if (buildStage) {
-  const updateBuildDemoScale = () => {
-    buildStage.style.setProperty("--build-demo-scale", String(buildStage.clientWidth / buildDemoViewportWidth));
-  };
-
-  updateBuildDemoScale();
-  if ("ResizeObserver" in window) new ResizeObserver(updateBuildDemoScale).observe(buildStage);
-  else window.addEventListener("resize", updateBuildDemoScale);
 }
 
-if (buildWindow && "IntersectionObserver" in window) {
-  new IntersectionObserver(([entry]) => {
-    buildDemoVisible = entry.isIntersecting;
-    if (buildDemoVisible) {
-      loadBuildDemo();
-      startBuildDemo();
+function startPreview() {
+  const address = buildWindow.querySelector("[data-address]");
+  const badge = buildStage.querySelector(".phase-badge");
+  const before = buildStage.querySelector(".before-view");
+  const overlay = buildStage.querySelector(".build-overlay");
+  const upgrade = before.querySelector(".upgrade");
+  const scale = () => buildStage.style.setProperty("--build-demo-scale", buildStage.clientWidth / 1265);
+  scale();
+  new ResizeObserver(scale).observe(buildStage);
+
+  let page;
+  let distance = 0;
+  buildDemoFrame.addEventListener("load", async () => {
+    const doc = buildDemoFrame.contentDocument;
+    if (!doc?.querySelector("main")) return;
+    const poster = doc.querySelector("main video[poster]")?.poster;
+    if (poster) {
+      const image = new Image();
+      image.src = poster;
+      try { await image.decode(); } catch { return; }
     }
-    else stopBuildDemo();
-  }, { threshold: 0.15 }).observe(buildWindow);
-}
+    page = buildDemoFrame.contentWindow;
+    doc.documentElement.style.scrollBehavior = "auto";
+    const measure = () => { distance = Math.max(0, doc.documentElement.scrollHeight - page.innerHeight); };
+    measure();
+    new ResizeObserver(measure).observe(doc.body);
+  }, { once: true });
+  if (!navigator.connection?.saveData) loadPreview();
 
-document.addEventListener("visibilitychange", () => {
-  if (document.hidden) stopBuildDemo();
-  else {
-    loadBuildDemo();
-    startBuildDemo();
-  }
-});
-
-if (buildWindow && buildStatus && progressBar && progressValue) {
-  if (reducedMotion) {
-    const finalStep = buildSteps.at(-1);
-    progressBar.style.width = `${finalStep.value}%`;
-    progressValue.textContent = `${finalStep.value}%`;
-    buildStatus.textContent = finalStep.text;
-    buildWindow.classList.add("is-complete");
-    buildFinished = true;
-  } else {
-    let buildStepIndex = 0;
-
-    const advanceBuild = () => {
-      buildStepIndex += 1;
-      const step = buildSteps[buildStepIndex];
-      progressBar.style.width = `${step.value}%`;
-      progressValue.textContent = `${step.value}%`;
-      buildStatus.textContent = step.text;
-      buildWindow.classList.toggle("is-complete", step.value === 100);
-
-      if (step.value === 100) {
-        buildFinished = true;
-        loadBuildDemo();
-        window.setTimeout(() => {
-          buildDemoStartAllowed = true;
-          startBuildDemo();
-        }, 900);
-        return;
+  // Seek decorative effects from the same clock as progress and scrolling.
+  buildWindow.dataset.phase = "before";
+  const effects = upgrade.getAnimations({ subtree: true });
+  effects.forEach(effect => effect.pause());
+  const afterStart = 3300 + 4400;
+  const duration = afterStart + 750 + 14000 + 1100;
+  const clamp = value => Math.max(0, Math.min(1, value));
+  let phase;
+  const render = elapsed => {
+    const t = elapsed % duration;
+    const next = t < 3300 ? "before" : t < afterStart ? "loading" : "after";
+    if (next !== phase) {
+      phase = next;
+      buildWindow.dataset.phase = phase;
+      const after = phase === "after";
+      address.textContent = after ? "mrbacksplash.info" : "facebook.com";
+      badge.textContent = after ? "After" : "Before";
+      if (after) buildWindow.classList.toggle("is-demo-ready", Boolean(page && distance));
+      if (phase === "before") {
+        page?.scrollTo(0, 0);
+        progressBar.style.width = "0%";
+        progressValue.textContent = "0%";
       }
-
-      window.setTimeout(advanceBuild, 1250);
-    };
-
-    window.setTimeout(advanceBuild, 1250);
-  }
+    }
+    const fade = clamp((t - afterStart) / 550);
+    before.style.opacity = 1 - fade;
+    overlay.style.opacity = clamp((t - 3300) / 200) * (1 - fade);
+    if (phase === "before") {
+      effects.forEach(effect => { effect.currentTime = t; });
+    } else if (phase === "loading" || progressValue.textContent !== "100%") {
+      const percent = 100 * clamp((t - 3300) / 4400);
+      progressBar.style.width = percent + "%";
+      const value = Math.round(percent) + "%";
+      if (progressValue.textContent !== value) progressValue.textContent = value;
+      const status = buildSteps.find(step => percent <= step.value).text;
+      if (buildStatus.textContent !== status) buildStatus.textContent = status;
+    } else if (page) {
+      const progress = clamp((t - afterStart - 750) / 14000);
+      page.scrollTo(0, distance * (1 - Math.cos(Math.PI * progress)) / 2);
+    }
+  };
+  render(0);
+  runShowcase(buildWindow, buildDemoToggle, "", render);
 }
 
-const initializeWorkWall = () => {
-  const workWall = document.querySelector("[data-work-wall]");
-  if (!workWall) return;
-
-  if (reducedMotion) {
-    workMotionToggle?.setAttribute("hidden", "");
-    return;
-  }
-
-  workWall.querySelectorAll("[data-work-column]").forEach((column) => {
-    const track = column.querySelector(".work-column-track");
-    const sequence = column.querySelector("[data-work-sequence]");
-    if (!track || !sequence || track.querySelector("[data-work-clone]")) return;
-
-    for (let copyIndex = 0; copyIndex < 1; copyIndex += 1) {
-      const clone = sequence.cloneNode(true);
-      clone.setAttribute("aria-hidden", "true");
-      clone.setAttribute("inert", "");
-      clone.setAttribute("data-work-clone", "");
-      clone.removeAttribute("data-work-sequence");
-      clone.querySelectorAll("a").forEach((link) => {
-        link.tabIndex = -1;
-        link.removeAttribute("href");
-        link.removeAttribute("target");
-        link.removeAttribute("rel");
-        link.removeAttribute("data-project-card");
-      });
-      track.appendChild(clone);
-    }
+function startLoop(section, button, label, selector, vertical) {
+  const desktop = matchMedia("(min-width: 48rem)");
+  const tracks = [...section.querySelectorAll(selector)].map((track, index) => {
+    const original = track.firstElementChild;
+    let size;
+    const measure = () => {
+      if (vertical && !desktop.matches) return;
+      const rect = original.getBoundingClientRect();
+      size = vertical ? rect.height : rect.width;
+      if (!size) return;
+      const count = Math.ceil((vertical ? section.clientHeight : section.clientWidth) / size) + 1;
+      while (track.children.length < count) {
+        const copy = original.cloneNode(true);
+        copy.setAttribute("aria-hidden", "true");
+        if (vertical) {
+          copy.removeAttribute("data-work-sequence");
+          copy.setAttribute("data-work-clone", "");
+          copy.querySelectorAll("a").forEach(link => { link.tabIndex = -1; });
+        }
+        track.append(copy);
+      }
+    };
+    const observer = new ResizeObserver(measure);
+    observer.observe(original);
+    observer.observe(section);
+    measure();
+    return elapsed => {
+      if (!size) return;
+      const offset = (elapsed * (vertical ? 0.067 : 0.033)) % size;
+      track.style.transform = vertical
+        ? "translateY(" + (index === 1 ? offset - size : -offset) + "px)"
+        : "translateX(" + -offset + "px)";
+    };
   });
+  const sync = runShowcase(section, button, label, time => tracks.forEach(move => move(time)),
+    vertical ? desktop : null);
+  section.addEventListener("mouseenter", sync);
+  section.addEventListener("mouseleave", sync);
+  section.addEventListener("focusin", sync);
+  section.addEventListener("focusout", () => queueMicrotask(sync));
+}
 
-  workWall.classList.add("is-looping");
-  if (workMotionToggle) workMotionToggle.hidden = false;
-};
+if (buildWindow && !reducedMotion) {
+  startPreview();
+  startLoop(document.querySelector("#brand-row"), document.querySelector(".brands button"), " logos", ".brand-track", false);
+  startLoop(document.querySelector("[data-work-wall]"), workMotionToggle, " portfolio", ".work-column-track", true);
+}
 
-initializeWorkWall();
-
-workMotionToggle?.addEventListener("click", () => {
-  const workWall = document.querySelector("[data-work-wall]");
-  if (!workWall) return;
-
-  const paused = workWall.classList.toggle("is-paused");
-  workMotionToggle.setAttribute("aria-pressed", String(paused));
-  workMotionToggle.textContent = paused ? "Resume portfolio" : "Pause portfolio";
-});
 
 document.addEventListener("click", (event) => {
   const link = event.target.closest("a");
@@ -392,8 +282,7 @@ const initializeMotion = () => {
     heroTimeline
       .from(".hero-badge", { y: 12, opacity: 0, duration: 0.5 })
       .from(".hero-wordmark", { y: 18, opacity: 0, duration: 0.65 }, "-=0.3")
-      .from(".hero-intro, .hero-actions, .hero-benefits", { y: 14, opacity: 0, stagger: 0.08, duration: 0.55 }, "-=0.35")
-      .from(".build-window", { x: 30, opacity: 0, scale: 0.97, duration: 0.8 }, "-=0.65");
+      .from(".hero-intro, .hero-actions, .hero-benefits", { y: 14, opacity: 0, stagger: 0.08, duration: 0.55 }, "-=0.35");
   }
 
   gsap.utils.toArray(".process-grid li").forEach((card) => {
@@ -406,7 +295,7 @@ const initializeMotion = () => {
     });
   });
 
-  if (!document.body.classList.contains("examples-page")) {
+  if (!buildWindow && !document.body.classList.contains("examples-page")) {
     gsap.utils.toArray("[data-project-card]").forEach((card) => {
       gsap.fromTo(card,
         { scale: 0.92, opacity: 0.36 },

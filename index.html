@@ -32,13 +32,13 @@
   <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="stylesheet" href="rabbit.css?v=20260803-brand-1">
-  <link rel="stylesheet" href="mobile-preview.css?v=20260821-mobile-2">
+  <link rel="stylesheet" href="rabbit.css?v=20261222-showcase">
+  <link rel="stylesheet" href="mobile-preview.css?v=20261222-showcase">
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
   <script src="analytics.js?v=20260802-launch-1" defer></script>
-  <script src="home.js?v=20260803-accessibility-1" defer></script>
+  <script src="home.js?v=20261222-showcase" defer></script>
 
   <script type="application/ld+json">
     {
@@ -180,7 +180,7 @@
         <div class="build-window" data-build-window aria-label="A Built by Blanch project being assembled">
           <div class="browser-bar">
             <span class="browser-lights" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span>mrbacksplash.info</span>
+            <span data-address>mrbacksplash.info</span>
             <button class="preview-motion-toggle" type="button" data-build-demo-toggle aria-controls="featured-site-preview" aria-pressed="false" aria-label="Pause featured website preview" hidden>Pause</button>
           </div>
 
@@ -191,13 +191,37 @@
                 <iframe class="build-demo-frame" data-build-demo-frame data-src="mr-backsplash/" title="Animated preview of the Mr. Backsplash website" tabindex="-1" sandbox="allow-same-origin"></iframe>
               </div>
             </div>
-            <div class="build-overlay">
+            <div class="before-view" aria-hidden="true">
+              <img src="assets/backsplash-before.webp" width="1008" height="567" alt="">
+              <div class="upgrade"><span>↑ &nbsp;Upgrade Website</span>
+                <svg viewBox="0 0 24 28" width="25" height="29" focusable="false"><path d="M2 2L21 15L13 16L17 24L13 26L9 18L3 24Z" fill="white" stroke="#171426" stroke-width="2" stroke-linejoin="round"/></svg>
+              </div>
+            </div>
+            <div class="build-overlay" aria-hidden="true">
               <p class="build-label"><span aria-hidden="true"></span> Building your website</p>
               <p class="build-status" data-build-status>Designing a clear customer path...</p>
               <div class="progress-track" aria-hidden="true"><i data-progress-bar></i></div>
-              <span class="progress-value" data-progress-value>18%</span>
+              <span class="progress-value" data-progress-value>0%</span>
             </div>
+            <span class="phase-badge">After</span>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="brands" aria-labelledby="brands-title">
+      <h2 id="brands-title">Brands I've designed for the web</h2>
+      <button class="work-motion-toggle" type="button" aria-controls="brand-row" aria-pressed="false" hidden>Pause logos</button>
+      <div id="brand-row">
+        <div class="brand-track">
+          <ul>
+            <li><img src="assets/backsplash-mark.webp" width="82" height="52" alt="Mr. Backsplash"></li>
+            <li><img src="assets/ubl-mark.webp" width="32" height="50" alt="Upstate Basketball League"></li>
+            <li><span><img src="assets/smile-mark.webp" width="35" height="35" alt="">Smile Again</span><small>Concept</small></li>
+            <li><img src="assets/lowglass.svg" width="148" height="26" alt="LOWGLASS"><small>Concept</small></li>
+            <li><img src="assets/pepper-window.svg" width="68" height="42" alt="Pepper Window"><small>Concept</small></li>
+            <li><img src="assets/north-sunday.svg" width="154" height="32" alt="North of Sunday"><small>Concept</small></li>
+          </ul>
         </div>
       </div>
     </section>
