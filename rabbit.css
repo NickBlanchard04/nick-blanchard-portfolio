@@ -791,7 +791,8 @@ img {
 .work-wall .project-card > img {
   height: auto;
   object-position: top;
-  aspect-ratio: 5 / 4;
+  aspect-ratio: 16 / 9;
+  transform: none;
 }
 
 .project-meta {
@@ -1362,11 +1363,6 @@ img {
     left: 1.45rem;
   }
 
-  .work-wall .project-card > img {
-    height: auto;
-    aspect-ratio: 16 / 10;
-  }
-
   .project-meta {
     min-height: 3.6rem;
     padding: 0.65rem 0.5rem;
@@ -1645,6 +1641,7 @@ img {
   opacity: .76;
 }
 .brand-track li:hover { opacity: 1; }
+.brand-track .league-brand { width: 190px; line-height: 1.15; text-wrap: balance; }
 .brand-track img { height: auto; }
 .brand-track small { font-size: .75rem; color: #d2c8ee; }
 .brand-track span { display: flex; gap: .45rem; align-items: center; font-weight: 750; letter-spacing: -.04em; }
