@@ -9,7 +9,6 @@ const buildStatus = document.querySelector("[data-build-status]");
 const progressBar = document.querySelector("[data-progress-bar]");
 const progressValue = document.querySelector("[data-progress-value]");
 const buildStage = document.querySelector("[data-build-stage]");
-const buildDemoFrame = document.querySelector("[data-build-demo-frame]");
 const buildDemoToggle = document.querySelector("[data-build-demo-toggle]");
 const workMotionToggle = document.querySelector("[data-work-motion-toggle]");
 
@@ -88,6 +87,7 @@ function runShowcase(section, button, label, render, media) {
   observe.observe(section);
   document.addEventListener("visibilitychange", sync);
   media?.addEventListener("change", sync);
+  if (!button) return sync;
   button.hidden = false;
   button.addEventListener("click", () => {
     paused = !paused;
@@ -99,63 +99,19 @@ function runShowcase(section, button, label, render, media) {
   return sync;
 }
 
-function loadPreview() {
-  fetch(buildDemoFrame.dataset.src, { credentials: "same-origin" })
-    .then((response) => {
-      if (!response.ok) throw new Error("Preview unavailable");
-      return response.text();
-    })
-    .then((markup) => {
-      const previewDocument = new DOMParser().parseFromString(markup, "text/html");
-      const previewBase = previewDocument.createElement("base");
-      const previewStyle = previewDocument.createElement("style");
-
-      previewBase.href = new URL(buildDemoFrame.dataset.src, document.baseURI).href;
-      previewStyle.textContent = "html{scroll-behavior:auto!important}body{pointer-events:none}";
-      previewDocument.head.prepend(previewBase);
-      previewDocument.head.append(previewStyle);
-      previewDocument.querySelectorAll("script").forEach((script) => script.remove());
-      previewDocument.querySelectorAll("video").forEach((video) => {
-        video.preload = "none";
-        video.removeAttribute("autoplay");
-      });
-
-      buildDemoFrame.srcdoc = `<!DOCTYPE html>${previewDocument.documentElement.outerHTML}`;
-    })
-    .catch(() => {
-      // The static capture remains underneath the Before view.
-      buildWindow.dataset.demoFallback = "true";
-    });
-}
-
 function startPreview() {
-  const address = buildWindow.querySelector("[data-address]");
   const badge = buildStage.querySelector(".phase-badge");
   const before = buildStage.querySelector(".before-view");
   const overlay = buildStage.querySelector(".build-overlay");
   const upgrade = before.querySelector(".upgrade");
-  const scale = () => buildStage.style.setProperty("--build-demo-scale", buildStage.clientWidth / 1265);
-  scale();
-  new ResizeObserver(scale).observe(buildStage);
-
-  let page;
-  let distance = 0;
-  buildDemoFrame.addEventListener("load", async () => {
-    const doc = buildDemoFrame.contentDocument;
-    if (!doc?.querySelector("main")) return;
-    const poster = doc.querySelector("main video[poster]")?.poster;
-    if (poster) {
-      const image = new Image();
-      image.src = poster;
-      try { await image.decode(); } catch { return; }
-    }
-    page = buildDemoFrame.contentWindow;
-    doc.documentElement.style.scrollBehavior = "auto";
-    const measure = () => { distance = Math.max(0, doc.documentElement.scrollHeight - page.innerHeight); };
-    measure();
-    new ResizeObserver(measure).observe(doc.body);
-  }, { once: true });
-  if (!navigator.connection?.saveData) loadPreview();
+  const page = buildStage.querySelector(".build-page");
+  let ready = false;
+  if (!navigator.connection?.saveData) {
+    page.src = page.dataset.src;
+    page.decode().then(() => { ready = true; }).catch(() => {
+      // Keep the static top-of-page capture on decode or network failure.
+    });
+  }
 
   // Seek decorative effects from the same clock as progress and scrolling.
   buildWindow.dataset.phase = "before";
@@ -172,11 +128,10 @@ function startPreview() {
       phase = next;
       buildWindow.dataset.phase = phase;
       const after = phase === "after";
-      address.textContent = after ? "mrbacksplash.info" : "facebook.com";
       badge.textContent = after ? "After" : "Before";
-      if (after) buildWindow.classList.toggle("is-demo-ready", Boolean(page && distance));
+      if (after) buildWindow.classList.toggle("is-demo-ready", ready);
       if (phase === "before") {
-        page?.scrollTo(0, 0);
+        page.style.objectPosition = "center top";
         progressBar.style.width = "0%";
         progressValue.textContent = "0%";
       }
@@ -193,9 +148,9 @@ function startPreview() {
       if (progressValue.textContent !== value) progressValue.textContent = value;
       const status = buildSteps.find(step => percent <= step.value).text;
       if (buildStatus.textContent !== status) buildStatus.textContent = status;
-    } else if (page) {
+    } else if (ready) {
       const progress = clamp((t - afterStart - 750) / 14000);
-      page.scrollTo(0, distance * (1 - Math.cos(Math.PI * progress)) / 2);
+      page.style.objectPosition = `center ${50 * (1 - Math.cos(Math.PI * progress))}%`;
     }
   };
   render(0);
@@ -203,6 +158,7 @@ function startPreview() {
 }
 
 function startLoop(section, button, label, selector, vertical) {
+  if (!vertical) section.classList.add("is-looping");
   const desktop = matchMedia("(min-width: 48rem)");
   const tracks = [...section.querySelectorAll(selector)].map((track, index) => {
     const original = track.firstElementChild;
@@ -246,7 +202,7 @@ function startLoop(section, button, label, selector, vertical) {
 
 if (buildWindow && !reducedMotion) {
   startPreview();
-  startLoop(document.querySelector("#brand-row"), document.querySelector(".brands button"), " logos", ".brand-track", false);
+  startLoop(document.querySelector("#brand-row"), null, "", ".brand-track", false);
   startLoop(document.querySelector("[data-work-wall]"), workMotionToggle, " portfolio", ".work-column-track", true);
 }
 

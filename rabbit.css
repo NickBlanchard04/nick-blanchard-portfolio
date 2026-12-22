@@ -427,7 +427,8 @@ img {
   background: #050912;
 }
 
-.build-preview {
+.build-preview,
+.build-page {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -445,20 +446,13 @@ img {
   visibility: visible;
 }
 
-.build-demo-viewport {
-  width: 1265px;
-  height: 712px;
-  transform: scale(var(--build-demo-scale, 0.4));
-  transform-origin: top left;
-}
-
-.build-demo-frame {
-  display: block;
-  width: 1265px;
-  height: 712px;
-  border: 0;
-  background: #f5f3ed;
-  pointer-events: none;
+.build-phone {
+  position: absolute;
+  width: 4.2%;
+  height: auto;
+  right: 1.1%;
+  bottom: 0;
+  margin-bottom: 1.1%;
 }
 
 .build-overlay {
@@ -1532,7 +1526,7 @@ img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: .52;
+  opacity: .82;
 }
 .phase-badge {
   position: absolute;
@@ -1611,16 +1605,9 @@ img {
 }
 
 .brands {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 1.25rem;
-  padding: 2rem 0 2.5rem;
+  padding: 1.25rem 0;
   border-bottom: 1px solid var(--line);
 }
-.brands h2 { margin: 0; color: #d5d9e6; font-size: .92rem; letter-spacing: normal; }
-.brands button { margin: 0; }
 #brand-row { width: 100%; overflow: hidden; }
 .brand-track { display: flex; }
 .brand-track ul {
@@ -1641,15 +1628,15 @@ img {
   opacity: .76;
 }
 .brand-track li:hover { opacity: 1; }
-.brand-track .league-brand { width: 190px; line-height: 1.15; text-wrap: balance; }
+.brand-track .league-brand { width: 190px; }
 .brand-track img { height: auto; }
 .brand-track small { font-size: .75rem; color: #d2c8ee; }
 .brand-track span { display: flex; gap: .45rem; align-items: center; font-weight: 750; letter-spacing: -.04em; }
 @media (prefers-reduced-motion: no-preference) {
-  .brands:has(button:not([hidden])) #brand-row {
+  #brand-row.is-looping {
     mask-image: linear-gradient(90deg, transparent, black 9%, black 91%, transparent);
   }
-  .brands:has(button:not([hidden])) ul {
+  #brand-row.is-looping ul {
     width: max-content;
     flex: none;
     flex-wrap: nowrap;

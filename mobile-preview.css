@@ -310,8 +310,6 @@
 }
 
 @media (max-width: 47.99rem) {
-  .brands { gap: .75rem; }
-  .brands h2 { font-size: .8rem; }
   .phase-badge { font-size: .68rem; padding: .28rem .6rem; }
   .build-overlay { padding: .75rem; }
   .build-status { margin-bottom: .65rem; }
