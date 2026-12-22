@@ -1307,7 +1307,6 @@ img {
   .work-heading > span {
     max-width: 20rem;
     margin: 0.9rem auto 0;
-    font-size: 0.78rem;
   }
 
   .work-wall {
@@ -1530,7 +1529,7 @@ img {
 }
 .phase-badge {
   position: absolute;
-  top: 5%;
+  bottom: 5%;
   left: 4%;
   background: #6d28d9;
   color: white;
@@ -1608,40 +1607,66 @@ img {
   padding: 1.25rem 0;
   border-bottom: 1px solid var(--line);
 }
-#brand-row { width: 100%; overflow: hidden; }
-.brand-track { display: flex; }
+#brand-row { width: 100%; overflow-x: auto; }
+.brand-track {
+  --logo-size: 32px;
+  --logo-limit: 130px;
+  display: flex;
+}
+@media (min-width: 640px) {
+  .brand-track { --logo-size: 40px; --logo-limit: 160px; }
+}
+@media (min-width: 768px) {
+  .brand-track { --logo-size: 48px; --logo-limit: 180px; }
+}
 .brand-track ul {
   width: 100%;
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 2rem;
+  justify-content: safe center;
   padding: 0;
   margin: 0;
   list-style: none;
 }
 .brand-track li {
-  width: 160px;
-  display: grid;
-  grid-template-rows: 52px 18px;
-  place-items: center;
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: var(--logo-size);
+  padding-inline: var(--logo-size);
   opacity: .76;
 }
 .brand-track li:hover { opacity: 1; }
-.brand-track .league-brand { width: 190px; }
-.brand-track img { height: auto; }
-.brand-track small { font-size: .75rem; color: #d2c8ee; }
-.brand-track span { display: flex; gap: .45rem; align-items: center; font-weight: 750; letter-spacing: -.04em; }
+.brand-track img { display: block; width: auto; height: 100%; max-width: none; }
+.brand-track li > img {
+  height: auto;
+  max-height: var(--logo-size);
+  max-width: var(--logo-limit);
+}
+/* Scale both pieces together using the original 50px and 35px mark heights. */
+.brand-track span {
+  display: flex;
+  align-items: center;
+  height: 1em;
+  white-space: nowrap;
+}
+.league-brand span {
+  font-size: min(var(--logo-size), var(--logo-limit) / 3.893);
+  gap: .144em;
+}
+.league-brand img + img { height: 84%; }
+.smile-brand span {
+  font-size: min(var(--logo-size), var(--logo-limit) / 3.5);
+  gap: .206em;
+}
+.smile-brand span strong { font-size: .457em; font-weight: 750; letter-spacing: -.04em; }
 @media (prefers-reduced-motion: no-preference) {
   #brand-row.is-looping {
+    overflow: hidden;
     mask-image: linear-gradient(90deg, transparent, black 9%, black 91%, transparent);
   }
   #brand-row.is-looping ul {
     width: max-content;
     flex: none;
-    flex-wrap: nowrap;
-    gap: 44px;
-    padding-right: 44px;
   }
 }
 #work.work { height: auto; }

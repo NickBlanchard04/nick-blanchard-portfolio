@@ -95,10 +95,11 @@ Typography:
 - Maximum content width around 70rem
 - Compact sticky navigation with centered desktop links
 - Asymmetric hero: brand and conversion copy left, animated build window right
-- A restrained horizontal strip names real work and clearly marks concepts
+- A restrained horizontal strip shows portfolio logos without individual labels
 - Three equal process cards
-- A dense three-column project wall with authentic site captures; every concept
-  remains explicitly labeled and never appears as a client project
+- A dense three-column project wall with authentic site captures. On the homepage,
+  use one disclosure directly under the work heading for the strip and cards
+  (“Includes self-directed design projects.”). Never present these as client projects.
 - Eight-row accordion for common scope and process questions
 - High-contrast centered contact close and quiet two-column footer
 
@@ -149,7 +150,7 @@ Motion should guide attention and reinforce the drafting-table idea.
 Use the supplied Green Wave Landscaping and Upstate Basketball League
 screenshots for those live projects. Keep their natural colors so the projects
 remain authentic. Self-directed concept work may use its own original assets
-when the card, destination, metadata, and interactions all preserve an
+when the card (or the shared homepage disclosure), destination, metadata, and interactions all preserve an
 unmistakable concept / non-client disclosure.
 
 - Set explicit width and height attributes
